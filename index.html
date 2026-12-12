@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MEGA Vault</title>
 <style>
-:root{--bg:#0b1020;--gl:#22306a66;--card:#151c33;--c2:#10162b;--line:#273050;--tx:#eef1fb;--mu:#8e99b8;--ac:#6c8cff;--ok:#3ecf9a;--wn:#f6bd4a;--er:#f2606d;--sh:0 8px 24px #0005;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#f3f5fb;--gl:#cdd8ff99;--card:#fff;--c2:#f1f4fb;--line:#e0e5f2;--tx:#182036;--mu:#69738f;--sh:0 6px 18px #2a3a7016;color-scheme:light}}
+:root{--vid:#8fa0ff;--aud:#ffae5c;--bg:#0b1020;--gl:#22306a66;--card:#151c33;--c2:#10162b;--line:#273050;--tx:#eef1fb;--mu:#8e99b8;--ac:#6c8cff;--ok:#3ecf9a;--wn:#f6bd4a;--er:#f2606d;--sh:0 8px 24px #0005;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--vid:#4a5ce0;--aud:#c76a00;--bg:#f3f5fb;--gl:#cdd8ff99;--card:#fff;--c2:#f1f4fb;--line:#e0e5f2;--tx:#182036;--mu:#69738f;--sh:0 6px 18px #2a3a7016;color-scheme:light}}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 8% -8%,var(--gl),transparent),var(--bg);background-attachment:fixed;color:var(--tx)}
 h1{font-size:22px;letter-spacing:-.3px}h1,h2,h3{margin:0}h3{font-size:15px}.wrap{max-width:1240px;margin:0 auto;padding:18px}
 input,select,button,textarea{font:inherit;color:var(--tx);background:var(--c2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0;outline:0;transition:.15s}
@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}#lock{max-width:380px;margin:12vh auto;padding:16px}#lock input{width:100%;margin:6px 0}[hidden]{display:none!important}
 textarea{resize:vertical}details summary{cursor:pointer;user-select:none}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pw{font-family:monospace}
 .sh{display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mu);font-weight:700;margin:14px 0 4px}
-.it{padding:7px 0;border-top:1px solid var(--line)}.it:first-of-type{border:0}.it .m{color:var(--mu);font-size:12px}.it a.t{color:var(--tx);font-weight:600}.it a.t:hover{color:var(--ac)}
+.it{padding:7px 10px;margin:4px 0;border-left:3px solid var(--line);background:#8e99b812;border-radius:0 8px 8px 0}.it.video{border-left-color:var(--vid)}.it.audio{border-left-color:var(--aud)}.vk{font-size:11px;padding:1px 7px;border-radius:6px;font-weight:700;margin-left:8px;white-space:nowrap}.vk.video{background:color-mix(in srgb,var(--vid) 18%,transparent);color:var(--vid)}.vk.audio{background:color-mix(in srgb,var(--aud) 18%,transparent);color:var(--aud)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:760px){.two{grid-template-columns:1fr}}.g1{grid-template-columns:1fr}.it .m{color:var(--mu);font-size:12px}.it a.t{color:var(--tx);font-weight:600}.it a.t:hover{color:var(--ac)}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;align-items:start;padding-bottom:10px}
 .col{background:var(--c2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:130px}
 .mc{background:var(--card);border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;transition:.15s}.mc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
@@ -123,7 +123,7 @@ async function addFile(){const u=$('#fu').value.trim(),acc=$('#fa').value,m=t=>$
 
 function mig(){S.trades=S.trades||[];S.places=S.places||['Encora/Email','Discord','Reddit','Tumblr'];S.browsers=S.browsers||['Chrome (personal profile)','Zen (1)','Helium (private profile)'];S.accounts.forEach(a=>addOpt('browsers',a.browser))}
 function addOpt(k,v){v=(v||'').trim();if(v&&!S[k].some(x=>x.toLowerCase()===v.toLowerCase()))S[k].push(v)}
-let tF='',tq='',tid=null,tOpen=null,tV='board';
+let tF='',tq='',tid=null,tOpen=null,tV='cards';
 const ST=[['A','Inquiry sent','#d9ead3','#274e13'],['B','Pending my links','#b6c99a','#1f3a12'],['C',"Awaiting trader's links",'#6f7f62','#fff'],['D','Completed','#e3e3e3','#333'],['E','No response','#3a3a3a','#fff'],['F','Failed','#f4c7c3','#a61c1c']],
  stOf=k=>ST.find(s=>s[0]===k)||ST[0],stS=k=>`background:${stOf(k)[2]};color:${stOf(k)[3]}`,
  PC={'Encora/Email':['#b86b77','#fff'],Discord:['#a14f5a','#fff'],Reddit:['#7a5c5c','#fff'],Tumblr:['#d9a7ad','#4a2a2f']},
@@ -143,20 +143,21 @@ function tradeDash(){const T=S.trades,open=T.filter(t=>'ABC'.includes(t.stage)),
  <div class="card"><h3>Needs a follow-up</h3>${fu.slice(0,6).map(t=>`<div class="sp" style="margin-top:8px"><span>${esc(t.trader)}<br><span class="mu">${esc(stOf(t.stage)[1])}</span></span><span class="pill wn">${ds(t)}d</span></div>`).join('')||'<p class="mu">Nothing waiting.</p>'}</div></div>`}
 const dsb=t=>{const d=ds(t);return d==null?'':`<span class="pill ${d>=14?'er':d>=7?'wn':''}">${d}d since request</span>`},
  stars=r=>r?`<span style="color:var(--wn)">${'★'.repeat(r)}${'☆'.repeat(5-r)}</span>`:'';
-function items(s){return (s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/https?:\/\/\S+/),url=m?m[0]:'';if(!url&&/:$/.test(l))return{h:l.replace(/:$/,'')};const r=l.replace(url,'').replace(/[\s\-–|]+$/,'').trim(),p=r.split(/\s+-\s+|\s*\|\s*/).map(x=>x.trim()).filter(Boolean);return{t:p[0]||url,m:p.slice(1).join(' · '),url}})}
+function items(s){return (s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/https?:\/\/\S+/),url=m?m[0]:'';if(!url&&/:$/.test(l))return{h:l.replace(/:$/,'')};const r=l.replace(url,'').replace(/[\s\-–|]+$/,'').trim(),p=r.split(/\s+-\s+|\s*\|\s*/).map(x=>x.trim()).filter(Boolean);const k=p.slice(1).find(x=>/^(video|audio)$/i.test(x));return{t:p[0]||url,m:p.slice(1).filter(x=>x!==k).join(' · '),url,k:k&&k.toLowerCase()}})}
 const nIt=s=>items(s).filter(i=>!i.h).length;
-function lines(s,all){const L=items(s),row=i=>i.h?`<div class="mu" style="margin-top:8px;font-weight:700">${esc(i.h)}</div>`:`<div class="it">${/^https?:\/\//i.test(i.url)?`<a class="t" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.t)} ↗</a>`:`<span style="font-weight:600">${esc(i.t)}</span>`}${i.m?`<div class="m">${esc(i.m)}</div>`:''}</div>`,k=all?L.length:4;
- return L.slice(0,k).map(row).join('')+(L.length>k?`<details><summary class="mu" style="margin-top:6px">Show ${L.length-k} more</summary>${L.slice(k).map(row).join('')}</details>`:'')}
-const sec=(l,s,all)=>s&&s.trim()?`<div class="sh">${l} <span class="pill">${nIt(s)}</span></div>${lines(s,all)}`:'';
+const KB={video:'🎬 Video',audio:'🎧 Audio'};
+function lines(s){return items(s).map(i=>i.h?`<div class="mu" style="margin-top:10px;font-weight:700">${esc(i.h)}</div>`:`<div class="it ${i.k||''}">${/^https?:\/\//i.test(i.url)?`<a class="t" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.t)} ↗</a>`:`<span style="font-weight:600">${esc(i.t)}</span>`}${i.k?`<span class="vk ${i.k}">${KB[i.k]}</span>`:''}${i.m?`<div class="m">${esc(i.m)}</div>`:''}</div>`).join('')}
+function sec(l,s){const L=items(s).filter(i=>!i.h),v=L.filter(i=>i.k==='video').length,a=L.filter(i=>i.k==='audio').length;
+ return `<div class="sh">${l} <span class="pill">${L.length}</span>${v?`<span class="vk video" style="margin:0">🎬 ${v}</span>`:''}${a?`<span class="vk audio" style="margin:0">🎧 ${a}</span>`:''}</div>${L.length?lines(s):'<div class="mu">Nothing listed</div>'}`}
 const lk=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u.length>45?u.slice(0,45)+'…':u}</a>`);
 function tcard(t,all){const fl=t.files.map(fileOf).filter(Boolean),av=S.files.filter(f=>!t.files.includes(f.id));
  return `<div class="card tc" style="border-top-color:${stOf(t.stage)[2]}"><div class="sp"><h3>${esc(t.trader)}</h3><select style="${stS(t.stage)};border:0;border-radius:20px;font-weight:700" onchange="setT('${t.id}','stage',this.value)">${ST.map(s=>`<option value="${s[0]}"${t.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select></div>
  <div class="mu" style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.place||'No place',plS(t.place||''))}<span>${dt(t.date+'T00:00:00')}</span><span>· started by ${esc(t.init)}</span>${dsb(t)}${stars(t.rating)}</div>
- ${sec('I want',t.want,all)}${sec('Trader wants',t.offer,all)}
+ ${t.want||t.offer?`<div class="two"><div>${sec('I want',t.want)}</div><div>${sec('Trader wants',t.offer)}</div></div>`:''}
  ${t.notes?`<div class="sh">Notes</div><div style="white-space:pre-wrap;color:var(--mu)">${lk(t.notes)}</div>`:''}
  ${t.list||t.gmail?`<div class="sh">Links</div><div>${t.list?`Their list: ${link(t.list)} &nbsp;`:''}${t.gmail?`Gmail: ${link(t.gmail)}`:''}</div>`:''}
  ${fl.length?`<div class="sh">My MEGA links</div>`:''}<div>${fl.map(f=>`<span class="pill" style="margin:2px;font-weight:500">📁 <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name.slice(0,40))}</a> · ${fb(f.size)} · 📍${esc(accOf(f.acc)?.browser||'?')} <a href="#" onclick="detach('${t.id}','${f.id}');return false">✕</a></span>`).join('')}</div>
- <div class="row"><select id="at_${t.id}"><option value="">Attach existing link…</option>${av.map(f=>`<option value="${f.id}">${esc(f.name.slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">Attach</button>${all?'':`<button class="g" onclick="tOpen='${t.id}';R()">Open</button>`}<button class="g" onclick="tid='${t.id}';tOpen=null;R();scrollTo(0,0)">Edit</button><button class="d" onclick="delT('${t.id}')">✕</button></div></div>`}
+ <div class="row"><select id="at_${t.id}"><option value="">Attach existing link…</option>${av.map(f=>`<option value="${f.id}">${esc(f.name.slice(0,50))}</option>`).join('')}</select><button class="g" onclick="attach('${t.id}')">Attach</button><button class="g" onclick="tid='${t.id}';tOpen=null;R();scrollTo(0,0)">Edit</button><button class="d" onclick="delT('${t.id}')">✕</button></div></div>`}
 const mini=t=>`<div class="mc" style="border-left-color:${stOf(t.stage)[2]}" onclick="tOpen='${t.id}';R()"><div class="sp"><b>${esc(t.trader)}</b>${ds(t)==null?'':`<span class="pill ${ds(t)>=14?'er':ds(t)>=7?'wn':''}">${ds(t)}d</span>`}</div>
  <div style="margin:6px 0">${pill(t.place||'No place',plS(t.place||''))} <span class="mu">${dt(t.date+'T00:00:00')}</span></div>
  <div class="mu">📥 ${nIt(t.want)} want · 📤 ${nIt(t.offer)} give${t.files.length?` · 📁 ${t.files.length}`:''} ${stars(t.rating)}</div></div>`;
@@ -176,7 +177,7 @@ function trd(){const e=tradeOf(tid)||{date:today(),stage:'A',init:'Me',rating:''
 function tlist(){const q=tq.toLowerCase(),L=S.trades.filter(t=>(!tF||t.stage===tF)&&(!q||[t.trader,t.want,t.offer,t.notes,t.place].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
  if(!L.length)return '<p class="mu">No trades here yet.</p>';
  if(!tF&&tV==='board')return `<div class="board">${ST.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[0]} - ${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(mini).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`;
- return `<div class="grid g2">${L.map(t=>tcard(t,false)).join('')}</div>`}
+ return `<div class="grid g1">${L.map(t=>tcard(t,false)).join('')}</div>`}
 async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);if(tid)Object.assign(tradeOf(tid),o);else S.trades.push({id:uid(),files:[],...o});tid=null;await save();R()}
 async function setT(id,k,v){tradeOf(id)[k]=v;await save();R()}
 async function delT(id){if(!confirm('Delete this trade? (Links stay in your library.)'))return;tOpen=null;S.trades=S.trades.filter(t=>t.id!==id);await save();R()}
