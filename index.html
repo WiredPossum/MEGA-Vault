@@ -69,7 +69,7 @@ const used=id=>S.files.filter(f=>f.acc===id).reduce((a,f)=>a+f.size,0),
  badge=f=>{const d=left(f);return d<=0?'<span class="pill er">EXPIRED</span>':d<=2?`<span class="pill wn">${d}d left</span>`:`<span class="pill ok">${d}d left</span>`},
  accOf=id=>S.accounts.find(a=>a.id===id);
 
-function R(){$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));$('#v').innerHTML=({dash:dashAll,trades:trd,acc:accs,files})[view]();const m=$('#md'),te=tradeOf(tid),t=tradeOf(tOpen);m.hidden=!(te||t);m.innerHTML=te?`<div class="mbox card"><div class="sp" style="margin-bottom:6px"><h3>Edit trade</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
+function R(){$('#br').innerHTML=S.browsers.map(b=>`<option value="${esc(b)}">`).join('');$('#pl').innerHTML=S.places.map(b=>`<option value="${esc(b)}">`).join('');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));try{$('#v').innerHTML=({dash:dashAll,trades:trd,acc:accs,files})[view]()}catch(e){$('#v').innerHTML=`<div class="card"><b>Something went wrong showing this tab.</b><p class="mu">${esc(e.message)}</p></div>`}const m=$('#md'),te=tradeOf(tid),t=tradeOf(tOpen);m.hidden=!(te||t);m.innerHTML=te?`<div class="mbox card"><div class="sp" style="margin-bottom:6px"><h3>Edit trade</h3><button class="g" onclick="tid=null;R()">Close ✕</button></div>${tform(te,6)}</div>`:t?`<div class="mbox"><div class="sp" style="margin-bottom:10px"><span class="mu">Trade details</span><button class="g" style="background:var(--card)" onclick="tOpen=null;R()">Close ✕</button></div>${tcard(t,true)}</div>`:''}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(tOpen||tid)){tOpen=null;tid=null;R()}});
 
 function dashAll(){return tradeDash()+'<h3 style="margin:18px 0 8px">Storage</h3>'+dash()}function dash(){const A=S.accounts,tot=A.reduce((a,x)=>a+x.total*GB,0),us=A.reduce((a,x)=>a+used(x.id),0),p=tot?us/tot*100:0,C=2*Math.PI*40,
@@ -135,7 +135,7 @@ const ST=[['A','Inquiry sent','#d9ead3','#274e13'],['B','Pending my links','#b6c
  PC={'Encora/Email':['#b86b77','#fff'],Discord:['#a14f5a','#fff'],Reddit:['#7a5c5c','#fff'],Tumblr:['#d9a7ad','#4a2a2f']},
  plS=n=>{const c=PC[n]||[`hsl(${[...n].reduce((a,x)=>a+x.charCodeAt(0),0)*37%360} 35% 42%)`,'#fff'];return `background:${c[0]};color:${c[1]}`},
  pill=(t,s)=>`<span class="pill" style="${s}">${esc(t)}</span>`,
- ds=t=>'DF'.includes(t.stage)?null:Math.max(0,Math.floor((Date.now()-new Date(t.date+'T00:00:00'))/864e5)),
+ ds=t=>{if('DF'.includes(t.stage))return null;const x=Math.floor((Date.now()-new Date(t.date+'T00:00:00'))/864e5);return isNaN(x)?null:Math.max(0,x)},
  link=u=>/^https?:\/\//i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">open ↗</a>`:esc(u||''),
  tradeOf=id=>S.trades.find(t=>t.id===id),fileOf=id=>S.files.find(f=>f.id===id),
  today=()=>new Date().toISOString().slice(0,10);
@@ -148,7 +148,7 @@ function tradeDash(){const T=S.trades,open=T.filter(t=>'ABC'.includes(t.stage)),
  <div class="card"><h3>Trades by place</h3>${Object.keys(pl).map(k=>bar(esc(k),pl[k],plS(k).split(';')[0])).join('')||'<p class="mu">No trades yet.</p>'}</div>
  <div class="card"><h3>Needs a follow-up</h3>${fu.slice(0,6).map(t=>`<div class="sp" style="margin-top:8px"><span>${esc(t.trader)}<br><span class="mu">${esc(stOf(t.stage)[1])}</span></span><span class="pill wn">${ds(t)}d</span></div>`).join('')||'<p class="mu">Nothing waiting.</p>'}</div></div>`}
 const dsb=t=>{const d=ds(t);return d==null?'':`<span class="pill ${d>=14?'er':d>=7?'wn':''}">${d}d since request</span>`},
- stars=r=>r?`<span style="color:var(--wn)">${'★'.repeat(r)}${'☆'.repeat(5-r)}</span>`:'';
+ stars=r=>!r?'':(r>=1&&r<=5)?`<span style="color:var(--wn)">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))}</span>`:`<span style="color:var(--wn)">★ ${esc(r)}</span>`;
 function items(s){return (s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/https?:\/\/\S+/),url=m?m[0]:'';if(!url&&/:$/.test(l))return{h:l.replace(/:$/,'')};const r=l.replace(url,'').replace(/[\s\-–|]+$/,'').trim(),p=r.split(/\s+-\s+|\s*\|\s*/).map(x=>x.trim()).filter(Boolean);const k=p.slice(1).find(x=>/^(video|audio)$/i.test(x));return{t:p[0]||url,m:p.slice(1).filter(x=>x!==k).join(' · '),url,k:k&&k.toLowerCase()}})}
 const nIt=s=>items(s).filter(i=>!i.h).length;
 const KB={video:'🎬 Video',audio:'🎧 Audio'};
@@ -173,7 +173,7 @@ function tform(e,r){return `<div class="row"><input id="td" type="date" value="$
  <select id="ts">${ST.map(s=>`<option value="${s[0]}"${e.stage===s[0]?' selected':''}>${s[0]} - ${s[1]}</option>`).join('')}</select>
  <select id="ti">${['Me','Them'].map(x=>`<option${e.init===x?' selected':''}>${x}</option>`).join('')}</select>
  <input id="tp" list="pl" placeholder="Place (type a new one to add it)" value="${esc(e.place)}">
- <select id="tr"><option value="">Rating</option>${[1,2,3,4,5].map(n=>`<option${+e.rating===n?' selected':''}>${n}</option>`).join('')}</select></div>
+ <select id="tr"><option value="">Rating</option>${[1,2,3,4,5,...(e.rating>5?[+e.rating]:[])].map(n=>`<option${+e.rating===n?' selected':''}>${n}</option>`).join('')}</select></div>
  <div class="row"><textarea id="tw" rows="${r}" placeholder="I want (one item per line, paste Encora links)">${esc(e.want)}</textarea><textarea id="to" rows="${r}" placeholder="Trader wants (one item per line)">${esc(e.offer)}</textarea><textarea id="tn" rows="${r}" placeholder="Notes">${esc(e.notes)}</textarea></div>
  <div class="row"><input id="tl" placeholder="Trader's list (link or text)" value="${esc(e.list)}"><input id="tg" placeholder="Gmail link" value="${esc(e.gmail)}"><button onclick="saveT()">${e.id?'Save':'Add trade'}</button>${e.id?'<button class="g" onclick="tid=null;R()">Cancel</button>':''}</div>`}
 function trd(){const cnt=k=>S.trades.filter(t=>t.stage===k).length,act=cnt('A')+cnt('B')+cnt('C');
@@ -185,8 +185,8 @@ function trd(){const cnt=k=>S.trades.filter(t=>t.stage===k).length,act=cnt('A')+
  <div id="tl2" style="margin-top:14px">${tlist()}</div>`}
 function tlist(){const q=tq.toLowerCase(),L=S.trades.filter(t=>(!tF||(tF==='ACTIVE'?'ABC'.includes(t.stage):t.stage===tF))&&(!q||[t.trader,t.want,t.offer,t.notes,t.place].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
  if(!L.length)return '<p class="mu">No trades here yet.</p>';
- if((!tF||tF==='ACTIVE')&&tV==='board'){const cols=tF==='ACTIVE'?ST.slice(0,3):ST;return `<div class="board">${cols.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[0]} - ${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(mini).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`}
- return `<div class="grid g1">${L.map(t=>tcard(t,false)).join('')}</div>`}
+ if((!tF||tF==='ACTIVE')&&tV==='board'){const cols=tF==='ACTIVE'?ST.slice(0,3):ST;return `<div class="board">${cols.map(s=>{const c=L.filter(t=>t.stage===s[0]);return `<div class="col"><div class="sp"><span class="pill" style="${stS(s[0])}">${s[0]} - ${s[1]}</span><span class="mu">${c.length}</span></div>${c.map(t=>{try{return mini(t)}catch(e){return `<div class="mc">${esc(t.trader)}: ${esc(e.message)}</div>`}}).join('')||'<p class="mu" style="margin:10px 0 0">—</p>'}</div>`}).join('')}</div>`}
+ return `<div class="grid g1">${L.map(t=>{try{return tcard(t,false)}catch(e){return `<div class="card">Could not display trade "${esc(t.trader)}": ${esc(e.message)}</div>`}}).join('')}</div>`}
 async function saveT(){const o={date:$('#td').value||today(),trader:$('#tt').value.trim(),stage:$('#ts').value,init:$('#ti').value,place:$('#tp').value.trim(),rating:+$('#tr').value||'',want:$('#tw').value,offer:$('#to').value,notes:$('#tn').value,list:$('#tl').value.trim(),gmail:$('#tg').value.trim()};if(!o.trader)return;addOpt('places',o.place);if(tid)Object.assign(tradeOf(tid),o);else S.trades.push({id:uid(),files:[],...o});tid=null;await save();R()}
 async function setT(id,k,v){tradeOf(id)[k]=v;await save();R()}
 async function delT(id){if(!confirm('Delete this trade? (Links stay in your library.)'))return;tOpen=null;S.trades=S.trades.filter(t=>t.id!==id);await save();R()}
