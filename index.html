@@ -42,7 +42,7 @@ async function derive(pw,s){const m=await crypto.subtle.importKey('raw',enc.enco
 async function save(){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(S)));localStorage.setItem(K,JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)}))}
 const lm=t=>$('#lm').textContent=t;
 if(!localStorage.getItem(K)){$('#pw2').hidden=false;$('#lt').textContent='First time: choose a passphrase (min 8 characters). It encrypts everything. If you forget it, the data cannot be recovered.'}
-$('#pw').onkeydown=$('#pw2').onkeydown=e=>e.key==='Enter'&&unlock();
+$('#pw').onkeydown=$('#pw2').onkeydown=e=>{if(e.key==='Enter')unlock()};
 async function unlock(){const pw=$('#pw').value,raw=localStorage.getItem(K);lm('');
  if(raw){const o=JSON.parse(raw);salt=ub(o.s);key=await derive(pw,salt);try{S=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},key,ub(o.c))))}catch{return lm('Wrong passphrase')}}
  else{if(pw.length<8||pw!==$('#pw2').value)return lm('Min 8 characters, and both fields must match');salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pw,salt);S={accounts:[],files:[],days:7};await save()}
